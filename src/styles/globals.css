@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Custom breakpoints */
+  --breakpoint-sm: 540px;
+  --breakpoint-md: 720px;
+  --breakpoint-lg: 960px;
+  --breakpoint-xl: 1140px;
+  --breakpoint-2xl: 1320px;
+
+  /* Container default */
+  --container: 100%;          /* utility: container */
+  --container-padding: 16px;  /* padding dalam container */
+
+  /*color palette */
+  --color-orange-primary: #ff6900;
+  --color-orange-secondary: #f54900;
+  --color-red-primary: #fb2c36;
+  --color-blue-primary: #00b8db;
+  --color-green-primary: #00c950;
+  --color-black-primary: #000000;
+  --color-black-secondary: #1e2939; /* 800 */
+  --color-gray-primary: #4a5565;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 👇 bikin container utility */
+@layer utilities {
+  .container {
+    @apply mx-auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+  }
+}
